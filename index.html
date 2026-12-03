@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101213">
+  <title>Эхо Древних — угадай способность Dota 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Эхо Древних</div>
+    <button id="mute" class="utility" type="button" aria-pressed="false" aria-label="Выключить звук"><span class="speaker" aria-hidden="true">◖))</span><span id="muteText">Звук включён</span></button>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true">▂▆▃▇▂</span> Звуковая викторина Dota 2</p>
+        <h1>Угадай способность</h1>
+        <p>Послушай звук и выбери заклинание, которое его издаёт.</p>
+      </div>
+    </section>
+    <section id="game" aria-label="Игровой раунд">
+      <div class="round-line"><h2 id="roundTitle">Раунд 01 <small>/ 10</small></h2><span class="score">Верно <b id="score">0</b></span></div>
+      <div id="track" class="track" aria-hidden="true"></div>
+      <div class="player">
+        <button id="play" class="play" type="button" aria-label="Слушать звук"><i aria-hidden="true"></i></button>
+        <div class="record">
+          <div class="record-line"><b id="playText">Слушать звук</b><span id="time">0:00</span></div>
+          <div id="wave" class="wave" aria-hidden="true"></div>
+        </div>
+        <audio id="audio" preload="auto"></audio>
+      </div>
+      <p id="audioError" role="alert" hidden></p>
+      <h3>Какая это способность?</h3>
+      <div id="choices" class="choices"></div>
+      <div class="feedback"><p id="message" role="status"></p><button id="next" class="action" type="button" hidden>Следующий раунд</button></div>
+    </section>
+    <section id="finish" class="finish" aria-labelledby="result" hidden>
+      <p class="eyebrow">Партия завершена</p><h2 id="result" tabindex="-1"></h2>
+      <p>Правильных ответов</p><button id="again" class="action" type="button">Сыграть ещё раз</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>Эхо Древних</span><span>Звуки и иллюстрации © Valve</span></footer>
+</body>
+</html>
