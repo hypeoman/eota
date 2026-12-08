@@ -40,10 +40,19 @@ async function check() {
     assert.ok(await evaluate("byId('mute').click(); audio.muted"));
     assert.ok(await evaluate("byId('mute').click(); !audio.muted"));
     for (let i = 0; i < 10; i++) {
-      assert.equal(await evaluate("new Set(Array.from(choices.children, b => b.dataset.key)).size"), 4);
-      await evaluate("Array.from(choices.children).find(b => (b.dataset.key === deck[round].key) === " + (i % 2 === 0) + ").click()");
-      assert.equal(await evaluate("choices.querySelectorAll(':disabled').length"), 4);
-      assert.equal(await evaluate("choices.querySelectorAll('.correct').length"), 1);
+      assert.ok(await evaluate("suggestions.hidden && suggestions.children.length === 0"));
+      if (i % 2 === 0) {
+        await evaluate("guess.value = deck[round].name.slice(0, 4); guess.dispatchEvent(new Event('input'));");
+        assert.ok(await evaluate("!suggestions.hidden && suggestions.children.length > 0"));
+        await evaluate("Array.from(suggestions.children).find(b => b.dataset.key === deck[round].key).click()");
+        assert.ok(await evaluate("guess.disabled && !reveal.hidden && reveal.classList.contains('correct')"));
+      } else if (i === 1) {
+        await evaluate("skipBtn.click()");
+        assert.ok(await evaluate("guess.disabled && !reveal.hidden && reveal.classList.contains('wrong')"));
+      } else {
+        await evaluate("guess.value = abilities.find(a => a !== deck[round]).name; answerForm.requestSubmit();");
+        assert.ok(await evaluate("guess.disabled && !reveal.hidden && reveal.classList.contains('wrong')"));
+      }
       await evaluate("next.click()");
     }
     assert.ok(await evaluate("!byId('finish').hidden && byId('result').textContent === '5 из 10'"));

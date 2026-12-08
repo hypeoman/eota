@@ -19,7 +19,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="signal" aria-hidden="true">▂▆▃▇▂</span> Звуковая викторина Dota 2</p>
         <h1>Угадай способность</h1>
-        <p>Послушай звук и выбери заклинание, которое его издаёт.</p>
+        <p>Послушай звук и впиши заклинание, которое его издаёт.</p>
       </div>
     </section>
     <section id="game" aria-label="Игровой раунд">
@@ -35,7 +35,21 @@
       </div>
       <p id="audioError" role="alert" hidden></p>
       <h3>Какая это способность?</h3>
-      <div id="choices" class="choices"></div>
+      <form id="answerForm" class="answer-form" autocomplete="off">
+        <div class="combobox">
+          <input id="guess" class="guess-input" type="text" placeholder="Введи название способности или героя…" aria-label="Название способности" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" spellcheck="false">
+          <div id="suggestions" class="suggestions" role="listbox" aria-label="Подсказки способностей" hidden></div>
+        </div>
+        <div class="answer-actions">
+          <button id="submit" class="action" type="submit">Ответить</button>
+          <button id="skip" class="ghost" type="button">Не знаю</button>
+        </div>
+      </form>
+      <div id="reveal" class="reveal" hidden>
+        <img id="revealIcon" alt="">
+        <span><strong id="revealName"></strong><small id="revealHero"></small></span>
+        <span id="revealMark" class="key" aria-hidden="true"></span>
+      </div>
       <div class="feedback"><p id="message" role="status"></p><button id="next" class="action" type="button" hidden>Следующий раунд</button></div>
     </section>
     <section id="finish" class="finish" aria-labelledby="result" hidden>
